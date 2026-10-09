@@ -1,5 +1,42 @@
 import math
 
+# ==========================================
+# GLOBAL CONFIGURATION / CONSTANTS
+# ==========================================
+OUTPUT_FILE = "QueenJ-New.SC2Bank"
+DEFAULT_SOUL_TYPE = 15  # In-game jewel types range 1 to 15 (15 = Unique Jewel)
+
+# Player Profile & Bank Data
+PLAYER_HANDLE = "1-S2-1-691911"
+TOTAL_KILLS = 120000
+BEST_SOLO = 15
+DUST = 5
+PURCHASED_HERO_IDS = list(range(1, 13))
+
+# Default Hero Stats (Heroes 1 to 12)
+HERO_COUNT = 12
+DEFAULT_HERO_KILLS = 100000
+DEFAULT_HERO_LEVEL = 20
+DEFAULT_HERO_PRESTIGE = 20
+DEFAULT_HERO_ASCENSION = "11111111"
+
+# Soul Stats (Only include stats 1-7 for souls you possess)
+SOULS_STATS = [
+    [200.0, 200.0, 200.0, 200.0, 200.0, 0.0, 0.0]
+]
+
+# Generate hero dictionary from default settings
+HEROES_DATA = {
+    i: {
+        'kills': DEFAULT_HERO_KILLS,
+        'level': DEFAULT_HERO_LEVEL,
+        'prestige': DEFAULT_HERO_PRESTIGE,
+        'ascension': DEFAULT_HERO_ASCENSION,
+    }
+    for i in range(1, HERO_COUNT + 1)
+}
+
+
 def sc2_string_sub(s, start, end):
     """Simulates SC2's 1-indexed, inclusive StringSub function."""
     try:
@@ -7,7 +44,17 @@ def sc2_string_sub(s, start, end):
     except ValueError:
         return 0.0
 
-def generate_bank_xml(player_handle, total_kills, best_solo, dust, purchased_hero_ids, heroes_data, souls_stats):
+def generate_bank_xml(
+    player_handle=PLAYER_HANDLE,
+    total_kills=TOTAL_KILLS,
+    best_solo=BEST_SOLO,
+    dust=DUST,
+    purchased_hero_ids=PURCHASED_HERO_IDS,
+    heroes_data=HEROES_DATA,
+    souls_stats=SOULS_STATS,
+    output_file=OUTPUT_FILE,
+    soul_type=DEFAULT_SOUL_TYPE,
+):
     """
     Calculates checksums and generates the full XML for the ZWL SC2 Bank file.
     """
@@ -95,7 +142,7 @@ def generate_bank_xml(player_handle, total_kills, best_solo, dust, purchased_her
     xml.append('    <Section name="SoulType">')
     for i, soul in enumerate(souls_stats):
         soul_idx = i + 1
-        xml.append(f'        <Key name="Soul{soul_idx}"><Value int="15"/></Key>')
+        xml.append(f'        <Key name="Soul{soul_idx}"><Value int="{soul_type}"/></Key>')
     xml.append('    </Section>')
 
     # --- SoulStat Section ---
@@ -114,27 +161,9 @@ def generate_bank_xml(player_handle, total_kills, best_solo, dust, purchased_her
     print(final_xml)
 
     # Automatically save it to a file
-    with open("DirectStrike.SC2Bank", "w", encoding="utf-8") as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         f.write(final_xml)
-    print("\n[SUCCESS] Bank file 'DirectStrike.SC2Bank' generated and saved in the current folder!")
+    print(f"\n[SUCCESS] Bank file '{output_file}' generated and saved in the current folder!")
 
-# Example Usage using your exact values
-my_handle = "1-S2-1-691911" 
-my_heroes = {}
-for i in range(1, 13):
-    my_heroes[i] = {'kills': 100000, 'level': 20, 'prestige': 20, 'ascension': "11111111"}
-
-# Only include stats 1-7 for souls you possess
-my_souls = [
-    [200.0, 200.0, 200.0, 200.0, 200.0, 0.0, 0.0]
-]
-
-generate_bank_xml(
-    player_handle=my_handle, 
-    total_kills=120000, 
-    best_solo=15, 
-    dust=5, 
-    purchased_hero_ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 
-    heroes_data=my_heroes, 
-    souls_stats=my_souls
-)
+if __name__ == "__main__":
+    generate_bank_xml()

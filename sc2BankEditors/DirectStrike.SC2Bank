@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Bank version="1">
+    <Section name="Primary">
+        <Key name="Primary"><Value int="120000"/></Key>
+        <Key name="BS"><Value int="15"/></Key>
+        <Key name="BC"><Value fixed="11.2500"/></Key>
+        <Key name="H1K"><Value int="100000"/></Key>
+        <Key name="H1L"><Value int="20"/></Key>
+        <Key name="H1P"><Value int="20"/></Key>
+        <Key name="H1A"><Value string="11111111"/></Key>
+        <Key name="H2K"><Value int="100000"/></Key>
+        <Key name="H2L"><Value int="20"/></Key>
+        <Key name="H2P"><Value int="20"/></Key>
+        <Key name="H2A"><Value string="11111111"/></Key>
+        <Key name="H3K"><Value int="100000"/></Key>
+        <Key name="H3L"><Value int="20"/></Key>
+        <Key name="H3P"><Value int="20"/></Key>
+        <Key name="H3A"><Value string="11111111"/></Key>
+        <Key name="H4K"><Value int="100000"/></Key>
+        <Key name="H4L"><Value int="20"/></Key>
+        <Key name="H4P"><Value int="20"/></Key>
+        <Key name="H4A"><Value string="11111111"/></Key>
+        <Key name="H5K"><Value int="100000"/></Key>
+        <Key name="H5L"><Value int="20"/></Key>
+        <Key name="H5P"><Value int="20"/></Key>
+        <Key name="H5A"><Value string="11111111"/></Key>
+        <Key name="H6K"><Value int="100000"/></Key>
+        <Key name="H6L"><Value int="20"/></Key>
+        <Key name="H6P"><Value int="20"/></Key>
+        <Key name="H6A"><Value string="11111111"/></Key>
+        <Key name="H7K"><Value int="100000"/></Key>
+        <Key name="H7L"><Value int="20"/></Key>
+        <Key name="H7P"><Value int="20"/></Key>
+        <Key name="H7A"><Value string="11111111"/></Key>
+        <Key name="H8K"><Value int="100000"/></Key>
+        <Key name="H8L"><Value int="20"/></Key>
+        <Key name="H8P"><Value int="20"/></Key>
+        <Key name="H8A"><Value string="11111111"/></Key>
+        <Key name="H9K"><Value int="100000"/></Key>
+        <Key name="H9L"><Value int="20"/></Key>
+        <Key name="H9P"><Value int="20"/></Key>
+        <Key name="H9A"><Value string="11111111"/></Key>
+        <Key name="H10K"><Value int="100000"/></Key>
+        <Key name="H10L"><Value int="20"/></Key>
+        <Key name="H10P"><Value int="20"/></Key>
+        <Key name="H10A"><Value string="11111111"/></Key>
+        <Key name="H11K"><Value int="100000"/></Key>
+        <Key name="H11L"><Value int="20"/></Key>
+        <Key name="H11P"><Value int="20"/></Key>
+        <Key name="H11A"><Value string="11111111"/></Key>
+        <Key name="H12K"><Value int="100000"/></Key>
+        <Key name="H12L"><Value int="20"/></Key>
+        <Key name="H12P"><Value int="20"/></Key>
+        <Key name="H12A"><Value string="11111111"/></Key>
+    </Section>
+    <Section name="Version">
+        <Key name="Version"><Value fixed="0.0501"/></Key>
+        <Key name="Upcoming"><Value fixed="0.0389"/></Key>
+        <Key name="Previous"><Value fixed="0.1589"/></Key>
+    </Section>
+    <Section name="Purchases">
+        <Key name="H1"><Value int="1"/></Key>
+        <Key name="H2"><Value int="1"/></Key>
+        <Key name="H3"><Value int="1"/></Key>
+        <Key name="H4"><Value int="1"/></Key>
+        <Key name="H5"><Value int="1"/></Key>
+        <Key name="H6"><Value int="1"/></Key>
+        <Key name="H7"><Value int="1"/></Key>
+        <Key name="H8"><Value int="1"/></Key>
+        <Key name="H9"><Value int="1"/></Key>
+        <Key name="H10"><Value int="1"/></Key>
+        <Key name="H11"><Value int="1"/></Key>
+        <Key name="H12"><Value int="1"/></Key>
+    </Section>
+    <Section name="TimePlayed">
+        <Key name="Time"><Value fixed="0.0340"/></Key>
+    </Section>
+    <Section name="Settings">
+        <Key name="Ratio"><Value int="65"/></Key>
+    </Section>
+    <Section name="SoulType">
+        <Key name="Soul1"><Value int="15"/></Key>
+    </Section>
+    <Section name="SoulStat">
+        <Key name="Soul1Stat1"><Value fixed="200.0"/></Key>
+        <Key name="Soul1Stat2"><Value fixed="200.0"/></Key>
+        <Key name="Soul1Stat3"><Value fixed="200.0"/></Key>
+        <Key name="Soul1Stat4"><Value fixed="200.0"/></Key>
+        <Key name="Soul1Stat5"><Value fixed="200.0"/></Key>
+        <Key name="Soul1Stat6"><Value fixed="0.0"/></Key>
+        <Key name="Soul1Stat7"><Value fixed="0.0"/></Key>
+    </Section>
+</Bank>
