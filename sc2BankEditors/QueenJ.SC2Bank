@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<Bank version="1">
+  <Section name="Random">
+    <Key name="Handle">
+      <Value string="1-S2-1-691911" />
+    </Key>
+  </Section>
+  <Section name="Check">
+    <Key name="XWMB">
+      <Value string="fht58hyu354et85hy254j2457ht8ht345" />
+    </Key>
+  </Section>
+  <Section name="Juicy">
+    <Key name="MORE">
+      <Value int="5" />
+    </Key>
+  </Section>
+  <Section name="Rewop">
+    <Key name="Rats">
+      <Value int="1" />
+    </Key>
+  </Section>
+  <Section name="Monster">
+    <Key name="BMWX">
+      <Value int="1265" />
+    </Key>
+  </Section>
+  <Section name="Wonuc">
+    <Key name="EasyA">
+      <Value string="5sdg4d65h4fs53g4jfg5jh5hgfds4dgh5" />
+    </Key>
+    <Key name="NormalB">
+      <Value string="s54g8s7fh87rg45d6fg867dfg867d68fg7" />
+    </Key>
+    <Key name="EasyB">
+      <Value string="564sdfg654adfh64ad6gha65d4h6a5dg4" />
+    </Key>
+    <Key name="EasyF">
+      <Value string="6gfs45hs4rfg2gs54h54hg564fg5fdg56" />
+    </Key>
+    <Key name="SpecialE1">
+      <Value string="5swf564s56df4s56df445ad4g56dfg56sdfg65" />
+    </Key>
+  </Section>
+  <Signature value="0FAE24516A308A778E96ECAA0102401D39530D3E" />
+</Bank>
