@@ -1,10 +1,10 @@
 /**
  * @file ledButtonToggle.cpp
- * @brief Toggles an LED on BCM GPIO 23 using a capacitive touch button on BCM GPIO 5.
+ * @brief Toggles an LED on BCM GPIO 23 using a button on BCM GPIO 5.
  * @details Uses the Linux GPIO v2 API with software debouncing and graceful SIGINT shutdown.
  *          Compile: g++ -std=c++17 ledButtonToggle.cpp -o ledButtonToggle
  * @author Treyton
- * @date 2026-12-07
+ * @date 2026-12-08
  */
 
 #include <linux/gpio.h>
@@ -99,7 +99,7 @@ int main() {
         std::cout << "GPIO line requested successfully." << std::endl;
     }
 
-    gpioLine cdc1Line(chip.chipFD, 5, "cdc1Input", GPIO_V2_LINE_FLAG_INPUT); // BCM GPIO 5 (capacitive touch input)
+    gpioLine cdc1Line(chip.chipFD, 5, "cdc1Input", GPIO_V2_LINE_FLAG_INPUT); // BCM GPIO 5 (button input)
     if (cdc1Line.lineFD < 0) {
         return 1;
     }
@@ -116,7 +116,6 @@ int main() {
     lineValues.bits = 0ULL;
     inputValues.mask = 1ULL;
     bool stateSwitch = false;
-    int stateCounter = 0;    // Counts consecutive HIGH reads to filter noise
     int debounceCounter = 0; // Cooldown ticks after a toggle to prevent rapid re-triggering
     std::signal(SIGINT, handleSigint); // Register Ctrl+C handler for graceful shutdown
 
@@ -129,32 +128,22 @@ int main() {
         if (ioctl(cdc1Line.lineFD, GPIO_V2_LINE_GET_VALUES_IOCTL, &inputValues) < 0) {
             std::cerr << "Failed to get GPIO input values." << std::endl;
             return 1;
-        }
-        else {
-            if ((inputValues.bits & 1ULL) != 0ULL) {
-                stateCounter++; 
+        }else{
+            if (((inputValues.bits & 1ULL) != 0ULL) && debounceCounter == 0) { // If the button is pressed and debounce period has elapsed
+                stateSwitch = true;
             }
-            else { 
-                stateCounter = 0; 
-            }
-        }
-        
-        if (stateCounter >= 5 && debounceCounter == 0) { // If the button is held for 5 consecutive reads (~250ms)
-            stateSwitch = true;
         }
 
         if (stateSwitch) {
             if(lineValues.bits == 0ULL) {
                 lineValues.bits = 1ULL; // Drive high (LED on)
-                stateCounter = 0;
-                debounceCounter = 50; // Set debounce counter to ignore further input for a short period
-                std::cout << "debounce counter set to 50" << std::endl;
+                debounceCounter = 5; // 250ms cooldown (5 ticks * 50ms) to ignore bounce/hold re-triggers
+                //std::cout << "debounce counter set to 5" << std::endl;
             }
             else {
                 lineValues.bits = 0ULL; // Drive low (LED off)
-                stateCounter = 0;
-                debounceCounter = 50; // Set debounce counter to ignore further input for a short period
-                std::cout << "debounce counter set to 50" << std::endl;
+                debounceCounter = 5; // 250ms cooldown (5 ticks * 50ms) to ignore bounce/hold re-triggers
+                //std::cout << "debounce counter set to 5" << std::endl;
             }
         }
 
@@ -167,7 +156,6 @@ int main() {
         // next lines are to test cdc1Input state for debugging purposes
         //std::printf("State of GPIO 23 (ledLine): %s\n", (lineValues.bits == 1ULL) ? "HIGH" : "LOW");
         //std::printf("State of GPIO 5 (cdc1Input): %s\n", (inputValues.bits & 1ULL) ? "HIGH" : "LOW");
-        //std::cout << "State counter: " << stateCounter << std::endl;
         //std::cout << "Debounce counter: " << debounceCounter << std::endl;
 
     }
